@@ -5,23 +5,27 @@
 // Licensed under the GPLv3. See LICENSE for details.
 
 #include <cstdint>
+#include <string>
 
 #include "gtest/gtest.h"  // IWYU pragma: keep
 
 #include "clover/clover_benchmark/intercept_reporter.hpp"  // IWYU pragma: keep
 
-#define bm_assert(name, min_perf, target_perf)           \
-    BENCHMARK(name);                                     \
-    TEST(minimum_performance, name) {                    \
-        auto run = InterceptReporter::run_map.at(#name); \
-        EXPECT_LE(run, min_perf);                        \
-    }                                                    \
-    TEST(ideal_performance, name) {                      \
-        auto run = InterceptReporter::run_map.at(#name); \
-        EXPECT_LE(run, target_perf);                     \
-    }
+#define bm_assert(name, min_perf, target_perf)            \
+    BENCHMARK(name);                                      \
+    [[maybe_unused]] static const bool bm_assert_##name = \
+            clover_bm::register_assert(#name, min_perf, target_perf)
 
 namespace clover_bm {
+
+struct assert_threshold {
+    std::string name;
+    double min_perf;
+    double target_perf;
+};
+
+bool register_assert(const char* name, double min_perf, double target_perf);
+int register_assertion_tests();
 
 using bm_int = uint_fast16_t;
 
