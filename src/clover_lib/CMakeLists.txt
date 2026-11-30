@@ -52,7 +52,7 @@ if(CLOVER_BUILD_BENCHMARKS)
 
     add_executable(clover_benchmark ${CLOVER_BENCHMARK_SOURCE_CPP})
     target_include_directories(clover_benchmark PUBLIC ${CMAKE_CURRENT_LIST_DIR})
-    target_link_libraries(clover_benchmark PUBLIC benchmark::benchmark GTest::gtest clover)
+    target_link_libraries(clover_benchmark PUBLIC benchmark::benchmark clover)
 
     add_custom_target(
         bench

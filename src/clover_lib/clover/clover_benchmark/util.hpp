@@ -7,8 +7,6 @@
 #include <cstdint>
 #include <string>
 
-#include "gtest/gtest.h"  // IWYU pragma: keep
-
 #include "clover/clover_benchmark/intercept_reporter.hpp"  // IWYU pragma: keep
 
 #define bm_assert(name, min_perf, target_perf)            \
@@ -20,12 +18,12 @@ namespace clover_bm {
 
 struct assert_threshold {
     std::string name;
-    double min_perf;
-    double target_perf;
+    double min_count;
+    double target_count;
 };
 
 bool register_assert(const char* name, double min_perf, double target_perf);
-int register_assertion_tests();
+int print_assertion_table(bool color);
 
 using bm_int = uint_fast16_t;
 
